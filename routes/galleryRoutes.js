@@ -28,7 +28,7 @@ const upload = multer({ storage });
 // GET all gallery items
 router.get("/", async (req, res) => {
   try {
-    const data = await Gallery.find().sort({ createdAt: -1 });
+    const data = await Gallery.find().sort({ date: -1 }); // ✅ sort by date now
     res.json(data);
   } catch (err) {
     res.status(500).json({ error: err.message });
